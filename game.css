@@ -1799,7 +1799,7 @@ button.game-skin { touch-action: manipulation; -webkit-tap-highlight-color: tran
 button.game-skin:focus-visible { outline: 3px solid #127f99; outline-offset: 2px; }
 @media (hover: hover) { button.game-skin:hover { filter: brightness(1.05); } }
 
-:is(#gameScreen .game-icon, #starWeekHome) {
+#gameScreen .game-icon {
   --skin-height: var(--ui-size);
   display: grid;
   place-items: center;
@@ -1814,18 +1814,18 @@ button.game-skin:focus-visible { outline: 3px solid #127f99; outline-offset: 2px
   -webkit-tap-highlight-color: transparent;
 }
 
-:is(#gameScreen #homeButton, #starWeekHome) {
+#gameScreen #homeButton {
   background: linear-gradient(#fff8e9 12%, #ffe3a0 67%, #f5ac4c);
   box-shadow: inset 0 0 0 1px #f3b357, inset 0 -2px 0 #df943f, 0 3px 3px #87633350;
 }
 
-:is(#gameScreen #homeButton, #starWeekHome)::before {
+#gameScreen #homeButton::before {
   /* The two caps meet on the diameter of the round button. */
   background-size: 50% 100%, 50% 100%, 0 0;
   border-radius: inherit;
 }
 
-:is(#gameScreen #homeButton, #starWeekHome) .ui-icon {
+#gameScreen #homeButton .ui-icon {
   width: 70%;
   height: 70%;
   filter: drop-shadow(0 2px 1px #a4452c45);
@@ -3642,16 +3642,24 @@ html[data-keyboard-navigation] :is(button, select):focus-visible:not(:is(.hint, 
   outline: 2px solid #874824 !important;
   outline-offset: -4px !important;
 }
-:is(#homeChestButton, #starWeekEntry)[hidden] { display: none; }
+#starWeekEntry[hidden] { display: none; }
 :is(#homeChestButton, #starWeekEntry)#starWeekEntry {
-  right: calc(max(1%, env(safe-area-inset-right)) + var(--skin-height) + clamp(6px, 2vw, 14px));
+  --skin-height: clamp(48px, 14vmin, 81px);
+  position: fixed;
+  inset: calc(max(2.77vw, env(safe-area-inset-top)) + clamp(62px, 19.5vw, 183px) + 8px)
+    auto auto max(5px, env(safe-area-inset-left));
 }
 #starWeekEntry[data-ready] img { filter: drop-shadow(0 0 5px #e9b2e680); }
 html.release-starting #starWeekEntry { visibility: hidden; }
 @media (orientation: landscape) {
   :is(#homeChestButton, #starWeekEntry)#starWeekEntry {
-    right: auto;
-    left: calc(50% + .25 * var(--skin-height) + clamp(6px, 2vw, 14px));
+    inset: auto auto max(12px, 4dvh, env(safe-area-inset-bottom)) max(9px, env(safe-area-inset-left));
+    --skin-height: clamp(48px, 10dvh, 81px);
+  }
+}
+@media (orientation: landscape) and (max-width: 850px) {
+  #homeScreen:has(#starWeekEntry:not([hidden])) .hp-stage {
+    width: min(calc(100% - 94px), 180dvh, 1260px);
   }
 }
 
@@ -3671,61 +3679,51 @@ html.release-starting #starWeekEntry { visibility: hidden; }
 }
 #gameScreen[data-star-week] { background: #142782; isolation: isolate; }
 .star-week-backdrop {
-  --sky-width: max(100vw, 47dvh);
-  --sky-ratio: 769 / 941;
-  --mist-ratio: 869 / 941;
-  --cloud-ratio: 568 / 941;
+  --scene-aspect: 941 / 1672;
+  --stars-end: 1070 / 1672;
+  --stars: url("assets/star-week/portrait-stars.webp");
+  --clouds: url("assets/star-week/portrait-clouds.webp");
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(#040738, #111b76 29%, #104bbd 56%, #009ee5 83%, #5048c7);
+  background: #152a91;
 }
-.star-week-backdrop > span {
+.star-week-scene {
   position: absolute;
+  width: max(100%, 100dvh * (var(--scene-aspect)));
+  aspect-ratio: var(--scene-aspect);
+  top: 50%;
   left: 50%;
-  translate: -50% 0;
-  width: var(--sky-width);
+  translate: -50% -50%;
+}
+.star-week-scene > span {
+  position: absolute;
+  inset-inline: 0;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 #starWeekScreen:not([data-ready]) .star-week-backdrop,
 #gameScreen:not([data-star-week]) .star-week-backdrop { display: none; }
-.star-week-backdrop .star-bg-sky {
+.star-bg-sky {
   top: 0;
-  height: calc(var(--sky-width) * (var(--sky-ratio)));
-  background-image: url("assets/star-week/portrait-sky.webp");
-  background-position: center top;
-  mask-image: linear-gradient(black 48%, transparent);
+  height: calc(100% * (var(--stars-end)) + 1px);
+  background-image: var(--stars);
 }
-.star-week-backdrop .star-bg-mist {
-  top: 49%;
-  translate: -50% -50%;
-  height: calc(var(--sky-width) * (var(--mist-ratio)));
-  background-image: url("assets/star-week/portrait-mist.webp");
-  background-position: center;
-  mask-image: linear-gradient(transparent, black 29% 70%, transparent);
-}
-.star-week-backdrop .star-bg-clouds {
-  bottom: 0;
-  height: calc(var(--sky-width) * (var(--cloud-ratio)));
-  background-image: url("assets/star-week/portrait-clouds.webp");
-  background-position: center bottom;
-  mask-image: linear-gradient(transparent, black 48%);
+.star-bg-clouds {
+  inset-block: calc(100% * (var(--stars-end))) 0;
+  background-image: var(--clouds);
 }
 @media (orientation: landscape) {
   .star-week-backdrop {
-    --sky-width: max(100vw, 156dvh);
-    --sky-ratio: 452 / 1672;
-    --mist-ratio: 517 / 1672;
-    --cloud-ratio: 442 / 1672;
-    background: linear-gradient(#090d45, #132771 40%, #165bb3 70%, #4b5aca 100%);
+    --scene-aspect: 1672 / 941;
+    --stars-end: 525 / 941;
+    --stars: url("assets/star-week/wide-stars.webp");
+    --clouds: url("assets/star-week/wide-clouds.webp");
   }
-  .star-week-backdrop .star-bg-sky { background-image: url("assets/star-week/wide-sky.webp"); }
-  .star-week-backdrop .star-bg-mist { background-image: url("assets/star-week/wide-mist.webp"); }
-  .star-week-backdrop .star-bg-clouds { background-image: url("assets/star-week/wide-clouds.webp"); }
 }
+#starWeekScreen[inert] { visibility: hidden; }
 
 #starWeekScreen[hidden], #starWeekScreen [hidden],
 #starWeekNotice [hidden], #gameScreen [data-star-ui][hidden] { display: none !important; }
@@ -3747,8 +3745,28 @@ html.release-starting #starWeekEntry { visibility: hidden; }
   z-index: 2;
 }
 .star-week-nav > button { pointer-events: auto; }
-.star-week-nav .hp-settings { position: static; width: var(--ui-size); }
-#starWeekHome { position: relative; isolation: isolate; }
+.star-week-nav :is(#starWeekHome, .hp-settings) {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: var(--ui-size);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.star-week-nav #starWeekHome {
+  background: radial-gradient(circle at 34% 24%, #fffdf0 28%, #ffedcc 79%, #f6d6a0);
+  border: 2px solid #fbd998;
+  box-shadow: inset 0 0 0 2px #fff9ec;
+}
+#starWeekHome svg { width: 58%; height: 58%; }
+.star-week-nav button:focus-visible, .star-week-action:focus-visible {
+  outline: 2px solid #fff3bd;
+  outline-offset: 2px;
+}
 #starWeekTitle {
   position: absolute;
   top: 1.3%;
@@ -3965,9 +3983,12 @@ html:lang(ru) #starWeekTitle span { display: none; }
   height: clamp(44px, 8.5cqh, 68px);
   margin: 0 auto;
   padding: .16em clamp(11px, 4cqw, 19px);
-  border: 0;
+  border: 2px solid #ffdb6f;
   border-radius: 999px;
-  --cap: 29px;
+  background: radial-gradient(ellipse at top, #bcf46a, transparent 58%),
+    linear-gradient(#78c82c, #51a517);
+  box-shadow: inset 0 0 0 2px #f6f8b9a8, 0 3px 4px #32195245;
+  cursor: pointer;
   color: #fffbe5;
   font: 900 clamp(13px, min(5.8cqw, 4.8cqh), 32px)/1.12 BubbleNunito, var(--port-cjk, sans-serif), system-ui, sans-serif;
   text-align: center;
@@ -3976,7 +3997,7 @@ html:lang(ru) #starWeekTitle span { display: none; }
   text-wrap: balance;
 }
 .star-week-action > span { display: block; min-width: 0; max-width: 100%; overflow-wrap: normal; }
-.star-week-action:disabled { opacity: 1; cursor: default; }
+.star-week-action:disabled { background: #54328d; border-color: #bd8ce2; text-shadow: none; cursor: default; }
 #starWeekPlay { height: 100%; min-height: 44px; }
 #starWeekPlay[data-advance] { font-size: clamp(12px, min(4.7cqw, 3.5cqh), 26px); }
 
@@ -3995,7 +4016,33 @@ html:lang(ru) #starWeekTitle span { display: none; }
   .star-week-action { width: min(88%, 310px); }
 }
 
-#gameScreen[data-star-week] #gameChestCount { display: none !important; }
+#gameScreen[data-star-week] :is(#gameChestCount, #hearts, #spareHeartButton),
+#gameScreen[data-star-diagnostic] .hint-controls { display: none !important; }
+.star-hud { display: none; }
+#gameScreen[data-star-week] .star-hud {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+#starBoardAttempt {
+  margin: 0;
+  min-width: 0;
+  padding: .35em .8em;
+  border-radius: 999px;
+  background: #29155bd9;
+  color: #fff5de;
+  font: 900 clamp(12px, 3vmin, 16px)/1.2 BubbleNunito, var(--port-cjk, sans-serif), system-ui, sans-serif;
+  text-align: center;
+}
+#gameScreen[data-star-week] .hint-controls {
+  grid-template-columns: repeat(2, var(--bonus-width));
+}
+@media (orientation: portrait) {
+  #gameScreen[data-star-week].compact-hud .play-field { grid-template-rows: 0 minmax(0, 1fr) auto; }
+}
 #starBoardHelp, #starBoardAd {
   min-width: 38px;
   min-height: 32px;
@@ -4007,12 +4054,11 @@ html:lang(ru) #starWeekTitle span { display: none; }
   font: 900 clamp(11px, 2.9vmin, 15px)/1.15 BubbleNunito, var(--port-cjk, sans-serif), system-ui, sans-serif;
 }
 #starBoardHelp {
-  position: fixed;
-  right: max(var(--edge), env(safe-area-inset-right));
-  top: calc(max(var(--edge), env(safe-area-inset-top)) + var(--ui-size) + 6px);
+  flex: 0 0 auto;
   min-width: 44px;
   min-height: 44px;
-  z-index: 5;
+  border-radius: 50%;
+  cursor: pointer;
 }
 #starBoardAd { position: fixed; left: max(9px, env(safe-area-inset-left)); bottom: max(9px, env(safe-area-inset-bottom)); z-index: 5; }
 .star-ball svg { display: block; width: 65%; height: 65%; fill: #fff5d6; stroke: #955312; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
@@ -4026,14 +4072,6 @@ html:lang(ru) #starWeekTitle span { display: none; }
     grid-template: "lives board hint" minmax(0, 1fr) / var(--star-rail) minmax(0, 1fr) var(--star-rail);
     width: min(100%, calc(100cqh + 2 * var(--star-rail) + 2 * var(--field-gap)));
     height: 100cqh;
-  }
-  #gameScreen[data-star-week].compact-hud #hearts {
-    grid-template-columns: var(--heart-size);
-    grid-auto-rows: var(--heart-size);
-    width: calc(var(--heart-size) + 18px);
-    height: auto;
-    align-self: center;
-    padding: 5px 9px;
   }
   #gameScreen[data-star-week].compact-hud .hint-controls {
     grid-template-columns: min(var(--star-rail), calc(var(--hint-height) * 1.52));
@@ -4059,11 +4097,35 @@ html:lang(ru) #starWeekTitle span { display: none; }
 #starWeekNoticeDone { color: #fffbe5; text-shadow: 0 2px #4d921c; }
 #starWeekNoticeArt { display: grid; place-items: center; }
 #starWeekNoticeArt svg, #starWeekNoticeArt img { width: min(36%, 110px); aspect-ratio: 1; object-fit: contain; }
-@font-face { font-family: BubbleNunito; src: url("assets/nunito-750.woff2?v=3.54-star-week.3") format("woff2"); font-weight: 750; font-display: swap; }
-@font-face { font-family: BubbleNunito; src: url("assets/nunito-900.woff2?v=3.54-star-week.3") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Bubble UI JA"; src: url("assets/ui-ja.woff2?v=3.54-star-week.3") format("woff2"); font-weight: 900; font-display: swap; }
+
+#starWeekDiagnostics {
+  position: absolute;
+  z-index: 3;
+  inset: auto max(8px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) auto;
+  max-width: min(90vw, 350px);
+  border: 1px solid #dbc0ff;
+  border-radius: 14px;
+  background: #28165d;
+  font-size: 14px;
+}
+#starWeekDiagnostics summary { padding: 12px 14px; cursor: pointer; }
+#starWeekDiagnostics > div { display: grid; gap: 8px; padding: 0 14px 14px; }
+#starWeekDiagnostics label { display: grid; gap: 4px; }
+#starWeekDiagnostics select { width: 100%; min-width: 0; padding: 6px; font: inherit; }
+#starWeekDiagnostics pre {
+  max-height: 29dvh;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  white-space: pre-wrap;
+  background: #160d3a;
+}
+#starWeekDiagnostics .star-week-action { width: 100%; min-height: 44px; font-size: 16px; }
+@font-face { font-family: BubbleNunito; src: url("assets/nunito-750.woff2?v=3.54-star-week.4") format("woff2"); font-weight: 750; font-display: swap; }
+@font-face { font-family: BubbleNunito; src: url("assets/nunito-900.woff2?v=3.54-star-week.4") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI JA"; src: url("assets/ui-ja.woff2?v=3.54-star-week.4") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(ja) { --port-cjk: "Bubble UI JA"; }
-@font-face { font-family: "Bubble UI KO"; src: url("assets/ui-ko.woff2?v=3.54-star-week.3") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI KO"; src: url("assets/ui-ko.woff2?v=3.54-star-week.4") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(ko) { --port-cjk: "Bubble UI KO"; }
-@font-face { font-family: "Bubble UI ZH"; src: url("assets/ui-zh-CN.woff2?v=3.54-star-week.3") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI ZH"; src: url("assets/ui-zh-CN.woff2?v=3.54-star-week.4") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(zh-CN) { --port-cjk: "Bubble UI ZH"; }

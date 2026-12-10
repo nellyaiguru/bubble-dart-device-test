@@ -326,7 +326,7 @@ function getLevel(number) {
 
 const clone = value => JSON.parse(JSON.stringify(value));
 
-const GAME_VERSION = "3.54-star-week.5";
+const GAME_VERSION = "3.54-star-week.6";
 const CAMPAIGN_LEVEL_KEY = "bp_campaign_progress";
 const RANDOM_LEVEL_KEY = "bp_campaign_completed_random_level";
 const COMPLETED_LEVELS_KEY = "bp_campaign_release_completed";
@@ -2613,7 +2613,7 @@ function loadPortGame() {
   soundEnabled = gameStorage.getItem("bp_sound") !== "off";
   updateSoundButton();
   document.dispatchEvent(new Event("bubble-port-ready"));
-  const art = [...document.querySelectorAll("#homeScreen img[src]:not(.star-entry-art), .bp-backdrop img[src]")];
+  const art = [...document.querySelectorAll("#homeScreen img[src], .bp-backdrop img[src]")];
   art.push(...skinImages(document.getElementById("homeContinue"), ["--play-left", "--play-middle", "--play-right"]));
   const unique = new Map(art.map(image => [image.src, image]));
   const text = document.getElementById("homeLevelLabel");
@@ -3720,6 +3720,8 @@ function renderStarWeek() {
   const now = starNow();
   const schedule = starSchedule(now);
   starEntry.hidden = !schedule.active;
+  const entryArt = starEntry.firstElementChild;
+  if (schedule.active && !entryArt.hasAttribute("src")) entryArt.src = entryArt.dataset.starSrc;
   starEntry.toggleAttribute("data-ready", schedule.active && (!cycle ||
     (starPreview ? cycle.days.some(day => !day.success) : starStatus(schedule.today, now) === "open")));
   if (starScreen.hidden) return;

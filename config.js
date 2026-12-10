@@ -1,6 +1,6 @@
 globalThis.bubbleConfig = {
   "target": "standalone-test",
-  "version": "3.54-star-week.5",
+  "version": "3.54-star-week.6",
   "loadingCopy": {
     "en": {
       "loading": "Loading game",

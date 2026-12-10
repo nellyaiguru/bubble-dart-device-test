@@ -4166,11 +4166,11 @@ html:lang(ru) #starWeekTitle span { display: none; }
   background: #160d3a;
 }
 #starWeekDiagnostics .star-week-action { width: 100%; min-height: 44px; font-size: 16px; }
-@font-face { font-family: BubbleNunito; src: url("assets/nunito-750.woff2?v=3.54-star-week.5") format("woff2"); font-weight: 750; font-display: swap; }
-@font-face { font-family: BubbleNunito; src: url("assets/nunito-900.woff2?v=3.54-star-week.5") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Bubble UI JA"; src: url("assets/ui-ja.woff2?v=3.54-star-week.5") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: BubbleNunito; src: url("assets/nunito-750.woff2?v=3.54-star-week.6") format("woff2"); font-weight: 750; font-display: swap; }
+@font-face { font-family: BubbleNunito; src: url("assets/nunito-900.woff2?v=3.54-star-week.6") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI JA"; src: url("assets/ui-ja.woff2?v=3.54-star-week.6") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(ja) { --port-cjk: "Bubble UI JA"; }
-@font-face { font-family: "Bubble UI KO"; src: url("assets/ui-ko.woff2?v=3.54-star-week.5") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI KO"; src: url("assets/ui-ko.woff2?v=3.54-star-week.6") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(ko) { --port-cjk: "Bubble UI KO"; }
-@font-face { font-family: "Bubble UI ZH"; src: url("assets/ui-zh-CN.woff2?v=3.54-star-week.5") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bubble UI ZH"; src: url("assets/ui-zh-CN.woff2?v=3.54-star-week.6") format("woff2"); font-weight: 900; font-display: swap; }
 :lang(zh-CN) { --port-cjk: "Bubble UI ZH"; }

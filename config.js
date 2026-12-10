@@ -1,6 +1,6 @@
 globalThis.bubbleConfig = {
   "target": "standalone-test",
-  "version": "3.53-international.12",
+  "version": "3.54-star-week.3",
   "loadingCopy": {
     "en": {
       "loading": "Loading game",
@@ -62,5 +62,13 @@ globalThis.bubbleConfig = {
   },
   "purchases": false,
   "rewardCooldownSeconds": 120,
-  "hintRecoveryWins": 3
+  "hintRecoveryWins": 3,
+  "starWeek": {
+    "id": "star_week_01",
+    "enabled": false,
+    "startUtc": null,
+    "endUtc": null,
+    "allowRecovery": true
+  },
+  "starWeekPreview": true
 };

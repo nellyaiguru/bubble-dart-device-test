@@ -71,7 +71,7 @@ const persistentKeys = new Set([
   "bp_campaign_progress", "bp_campaign_completed_random_level", "bp_campaign_release_completed",
   "bp_campaign_finale_pending", "bp_chest_progress", "bp_bonus_inventory", "bp_player_profile",
   "bp_lang", "bp_sound", "bp_completed_campaign_deck", "bp_completed_campaign_index",
-  "bp_completed_campaign_last"
+  "bp_completed_campaign_last", "bp_star_week"
 ]);
 const savedKey = key => persistentKeys.has(key) || key.startsWith("bp_tutorial_");
 let savedValues = Object.create(null);

@@ -139,6 +139,8 @@
       <button id="tutorialOkay" data-action-label type="button" hidden></button>
     </div>
   </div>
+  <button id="starBoardHelp" data-star-ui type="button" data-l10n-label="starHelp" hidden>?</button>
+  <button id="starBoardAd" data-star-ui type="button" data-l10n="watchHint" hidden></button>
 </main>
 
 <dialog id="profileOverlay" class="bp-screen" aria-labelledby="profileTitle">
@@ -285,4 +287,43 @@
 
 
 
+<section id="starWeekScreen" hidden aria-labelledby="starWeekTitle">
+ <div class="star-week-nav">
+  <button id="starWeekHome" class="game-icon game-skin bp-cream" type="button" data-l10n-label="home"></button>
+  <button id="starWeekSettings" class="hp-settings settings-trigger" type="button" data-l10n-label="settingsLabel"
+   aria-haspopup="dialog" aria-controls="settingsOverlay"></button>
+ </div>
+ <div class="star-week-shell">
+  <h1 id="starWeekTitle" data-l10n-label="starTitle">
+   <img loading="lazy" data-star-src="assets/star-week/logo_ru.png" alt="" draggable="false">
+   <span data-l10n="starTitle"></span>
+  </h1>
+  <div id="starWeekIntro" class="star-week-panel" hidden>
+   <p data-l10n="starIntro"></p>
+   <button id="starWeekStart" type="button" class="game-skin bp-green star-week-action" data-l10n="starJoin"></button>
+  </div>
+  <div id="starWeekOverview" hidden>
+   <div id="starWeekMap" class="star-week-map" role="group" data-l10n-label="starTitle">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+   </div>
+   <section class="star-week-panel star-week-rewards" aria-labelledby="starWeekRewardsTitle">
+    <h2 id="starWeekRewardsTitle"><span data-l10n="starRewards"></span></h2>
+    <ul></ul>
+   </section>
+   <div class="star-week-actions">
+    <button id="starWeekPlay" type="button" class="game-skin bp-green star-week-action"><span></span></button>
+   </div>
+  </div>
+ </div>
+</section>
+<dialog id="starWeekNotice" class="bp-screen star-week-dialog" aria-labelledby="starWeekNoticeTitle">
+ <div class="bp-dialog">
+  <div class="bp-panel">
+   <h2 id="starWeekNoticeTitle"></h2>
+   <div id="starWeekNoticeArt" aria-hidden="true"></div>
+   <p id="starWeekNoticeText" role="status"></p>
+   <button id="starWeekNoticeDone" class="bp-pill bp-green star-week-action" type="button" data-l10n="continueGame"></button>
+  </div>
+ </div>
+</dialog>
 <div id="port-save-status" role="status" data-l10n="saveConflict" hidden></div>
